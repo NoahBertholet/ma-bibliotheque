@@ -2,36 +2,36 @@ import { eq } from 'drizzle-orm'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { connection } from 'next/server'
-import { deleteItem } from '@/app/actions'
-import ItemDate from '@/components/BookMeta'
+import { deletebook } from '@/app/actions'
+import bookDate from '@/components/BookMeta'
 import { db } from '@/db'
 import { books } from '@/db/schema'
 
-type ItemPageProps = {
+type bookPageProps = {
   params: Promise<{ id: string }>
 }
 
-export default async function ItemPage({ params }: ItemPageProps) {
+export default async function bookPage({ params }: bookPageProps) {
   await connection()
   const id = Number((await params).id)
   if (!Number.isInteger(id)) notFound()
 
-  const [item] = await db.select().from(items).where(eq(items.id, id))
-  if (!item) notFound()
+  const [book] = await db.select().from(books).where(eq(books.id, id))
+  if (!book) notFound()
 
   return (
     <article>
-      <h1 className="text-2xl font-bold">{item.title}</h1>
-      <ItemDate date={item.createdAt} />
-      <p className="mt-4 whitespace-pre-line">{item.description}</p>
+      <h1 className="text-2xl font-bold">{book.title}</h1>
+      <bookDate date={book.createdAt} />
+      <p className="mt-4 whitespace-pre-line">{book.description}</p>
       <div className="mt-6 flex gap-3">
         <Link
-          href={`/items/${item.id}/edit`}
+          href={`/books/${book.id}/edit`}
           className="rounded border border-slate-300 px-4 py-2 hover:bg-slate-100"
         >
           Modifier
         </Link>
-        <form action={deleteItem.bind(null, item.id)}>
+        <form action={deletebook.bind(null, book.id)}>
           <button
             type="submit"
             className="rounded bg-red-600 px-4 py-2 text-white hover:bg-red-500"

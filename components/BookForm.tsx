@@ -1,10 +1,10 @@
-type ItemFormProps = {
+type bookFormProps = {
   action: (formData: FormData) => Promise<void>
   submitLabel: string
-  item?: { title: string; description: string }
+  book?: { title: string; description: string }
 }
 
-export default function ItemForm({ action, submitLabel, item }: ItemFormProps) {
+export default function bookForm({ action, submitLabel, book }: bookFormProps) {
   return (
     <form action={action} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
@@ -14,7 +14,7 @@ export default function ItemForm({ action, submitLabel, item }: ItemFormProps) {
         <input
           id="title"
           name="title"
-          defaultValue={item?.title}
+          defaultValue={book?.title}
           required
           className="rounded border border-slate-300 px-3 py-2"
         />
@@ -27,7 +27,7 @@ export default function ItemForm({ action, submitLabel, item }: ItemFormProps) {
           id="description"
           name="description"
           rows={5}
-          defaultValue={item?.description}
+          defaultValue={book?.description}
           required
           className="rounded border border-slate-300 px-3 py-2"
         />

@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation'
 import { db } from '@/db'
 import { books } from '@/db/schema'
 
-export async function createItem(formData: FormData) {
+export async function createbook(formData: FormData) {
   const title = String(formData.get('title'))
   const description = String(formData.get('description'))
 
@@ -15,19 +15,19 @@ export async function createItem(formData: FormData) {
   redirect('/')
 }
 
-export async function updateItem(id: number, formData: FormData) {
+export async function updatebook(id: number, formData: FormData) {
   const title = String(formData.get('title'))
   const description = String(formData.get('description'))
 
-  await db.update(items).set({ title, description }).where(eq(items.id, id))
+  await db.update(books).set({ title, description }).where(eq(books.id, id))
 
   revalidatePath('/')
-  revalidatePath(`/items/${id}`)
-  redirect(`/items/${id}`)
+  revalidatePath(`/books/${id}`)
+  redirect(`/books/${id}`)
 }
 
-export async function deleteItem(id: number) {
-  await db.delete(items).where(eq(items.id, id))
+export async function deletebook(id: number) {
+  await db.delete(books).where(eq(books.id, id))
 
   revalidatePath('/')
   redirect('/')

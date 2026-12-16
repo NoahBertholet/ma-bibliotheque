@@ -18,7 +18,7 @@ export default function RootLayout({
             <Link href="/" className="font-semibold">
               Accueil
             </Link>
-            <Link href="/items/new" className="hover:underline">
+            <Link href="/books/new" className="hover:underline">
               Ajouter
             </Link>
           </nav>
