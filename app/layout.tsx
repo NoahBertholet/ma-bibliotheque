@@ -3,8 +3,8 @@ import Link from 'next/link'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Base examen',
-  description: 'CRUD Next.js + Drizzle',
+  title: 'Ma Bibliothèque',
+  description: 'Bibliothèque personnelle des livres lus',
 }
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
               Accueil
             </Link>
             <Link href="/books/new" className="hover:underline">
-              Ajouter
+              Ajouter un livre
             </Link>
           </nav>
         </header>

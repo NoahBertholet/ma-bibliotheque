@@ -1,11 +1,11 @@
-import bookForm from '@/components/BookForm'
-import { createbook } from '@/app/actions'
+import { createBook } from '@/app/actions'
+import BookForm from '@/components/BookForm'
 
-export default function NewbookPage() {
+export default function NewBookPage() {
   return (
     <>
-      <h1 className="mb-6 text-2xl font-bold">Nouvel book</h1>
-      <bookForm action={createbook} submitLabel="Ajouter" />
+      <h1 className="mb-6 text-2xl font-bold">Ajouter un livre</h1>
+      <BookForm action={createBook} submitLabel="Ajouter" />
     </>
   )
 }

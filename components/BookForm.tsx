@@ -1,10 +1,10 @@
-type bookFormProps = {
+type BookFormProps = {
   action: (formData: FormData) => Promise<void>
   submitLabel: string
-  book?: { title: string; description: string }
+  book?: { title: string; author: string; summary: string }
 }
 
-export default function bookForm({ action, submitLabel, book }: bookFormProps) {
+export default function BookForm({ action, submitLabel, book }: BookFormProps) {
   return (
     <form action={action} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
@@ -20,14 +20,26 @@ export default function bookForm({ action, submitLabel, book }: bookFormProps) {
         />
       </div>
       <div className="flex flex-col gap-1">
-        <label htmlFor="description" className="font-medium">
-          Description
+        <label htmlFor="author" className="font-medium">
+          Auteur
+        </label>
+        <input
+          id="author"
+          name="author"
+          defaultValue={book?.author}
+          required
+          className="rounded border border-slate-300 px-3 py-2"
+        />
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="summary" className="font-medium">
+          Résumé
         </label>
         <textarea
-          id="description"
-          name="description"
+          id="summary"
+          name="summary"
           rows={5}
-          defaultValue={book?.description}
+          defaultValue={book?.summary}
           required
           className="rounded border border-slate-300 px-3 py-2"
         />

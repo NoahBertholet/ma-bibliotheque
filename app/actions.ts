@@ -1,32 +1,35 @@
 'use server'
+
 import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { db } from '@/db'
 import { books } from '@/db/schema'
 
-export async function createbook(formData: FormData) {
-  const title = String(formData.get('title'))
-  const description = String(formData.get('description'))
+function readBookForm(formData: FormData) {
+  return {
+    title: String(formData.get('title')),
+    author: String(formData.get('author')),
+    summary: String(formData.get('summary')),
+  }
+}
 
-  await db.insert(books).values({ title, description })
+export async function createBook(formData: FormData) {
+  await db.insert(books).values(readBookForm(formData))
 
   revalidatePath('/')
   redirect('/')
 }
 
-export async function updatebook(id: number, formData: FormData) {
-  const title = String(formData.get('title'))
-  const description = String(formData.get('description'))
-
-  await db.update(books).set({ title, description }).where(eq(books.id, id))
+export async function updateBook(id: number, formData: FormData) {
+  await db.update(books).set(readBookForm(formData)).where(eq(books.id, id))
 
   revalidatePath('/')
   revalidatePath(`/books/${id}`)
   redirect(`/books/${id}`)
 }
 
-export async function deletebook(id: number) {
+export async function deleteBook(id: number) {
   await db.delete(books).where(eq(books.id, id))
 
   revalidatePath('/')

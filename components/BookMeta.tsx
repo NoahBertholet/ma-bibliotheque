@@ -1,13 +1,14 @@
-type bookDateProps = {
-  date: Date
+type BookMetaProps = {
+  author: string
+  createdAt: Date
 }
 
-export default function bookDate({ date }: bookDateProps) {
+export default function BookMeta({ author, createdAt }: BookMetaProps) {
   return (
     <p className="text-sm text-slate-500">
-      Ajouté le{' '}
-      <time dateTime={date.toISOString()}>
-        {date.toLocaleDateString('fr-BE')}
+      {author} · ajouté le{' '}
+      <time dateTime={createdAt.toISOString()}>
+        {createdAt.toLocaleDateString('fr-BE')}
       </time>
     </p>
   )
